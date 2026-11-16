@@ -17,7 +17,7 @@ ArrangeWindowsOnScreenSizeChange=1 # 0/1
 AutoRaise=0 # 0/1
 BatteryPollingPeriod=20 # [2-3600]
 
-#  Show task bar.
+# It's supposed to fetch system indicators on demand instead of displaying them constantly
 ShowTaskBar=0 # 0/1
 CPUStatusShowAcpiTemp=1 # 0/1
 CPUStatusShowAcpiTempInGraph=1 # 0/1
