@@ -910,12 +910,31 @@ static int read_battery_capacity() {
     return -1;
 }
 
+static std::string read_battery_status() {
+    const char *paths[] = {"/sys/class/power_supply/BAT0/status",
+                           "/sys/class/power_supply/BAT1/status",
+                           "/sys/class/power_supply/BAT2/status"};
+    for (const char *path : paths) {
+        std::ifstream file(path);
+        std::string status = "";
+        if (file >> status)
+            return status;
+    }
+    return "";
+}
+
 static void build_battery(Pane &pane) {
     int capacity = read_battery_capacity();
+    std::string status = read_battery_status();
     uint8_t mode = 0;
     if (capacity >= 0) {
         capacity = std::clamp(capacity, 0, 100);
-        pane.title = std::string("Battery (") + std::to_string(capacity) + "%)";
+        if (status.empty())
+            pane.title =
+                std::string("Battery (") + std::to_string(capacity) + "%)";
+        else
+            pane.title = std::string("Battery (") + std::to_string(capacity) +
+                         "%, " + status + ")";
         // Syntax: battery[:MODE][:UNITS]
         // MODE is horiz (default) or vert; UNITS is the cell count.
         int battery_units = 15;
@@ -972,7 +991,10 @@ static void build_battery(Pane &pane) {
         }
         return;
     }
-    pane.title = "Battery (?)";
+    if (status.empty())
+        pane.title = "Battery (?)";
+    else
+        pane.title = std::string("Battery (") + status + ")";
     if (mode == 0) {
         pane.lines.push_back("+---------------+");
         pane.lines.push_back("|   Not found   |]");
@@ -1049,7 +1071,7 @@ static void build_weather(Pane &pane) {
     if (have_cache && !cached_lines.empty()) {
         const std::time_t now = std::time(nullptr);
         if (now - st.st_mtime <= WEATHER_CACHE_TTL) {
-            pane.title = "Weather (cached, wttr.in)";
+            pane.title = "Weather (wttr.in, cached)";
             pane.lines = std::move(cached_lines);
             return;
         }

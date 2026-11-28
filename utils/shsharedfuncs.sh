@@ -109,7 +109,7 @@ nav() {
     echo "  query <query> [-f]              allows to query the navdict into stdout ([-f] adds the field header)"
     echo "  dates [opts]                    lists dests with dates sorted by date (--upcoming [N], --past, --reverse, --all, --limit N)"
     echo "  dests-list                      emits dests for shell completion (color params, display, value)"
-    echo "  <dest>                          gives the resolved target of a dest"
+    echo "  <dest>                          gives the resolved target of a dest, preferred over eponymous commands"
     echo ""
     echo "Flags:"
     echo "  -c  reuse the previously compiled filter"

@@ -432,3 +432,12 @@ A GTK-free CLI build is available with
 `cmake -S . -B build -DXTEMPLATE_BUILD_GUI=OFF` (the binary is `xtemplate`).
 With the default `XTEMPLATE_BUILD_GUI=ON`, both `xtemplate` (GUI, also accepts
 CLI arguments) and `xtemplate-cli` are built.
+
+## License
+
+Original setup material and program source are licensed under the BSD Zero
+Clause License (0BSD). Bundled third-party files retain their upstream
+licenses; see `LICENSE` for the full notices.
+
+`navapp` links GNU Readline (GPL-3.0-or-later), so distributed binaries that
+link it must comply with the GPL even though the navapp source itself is 0BSD.
